@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year 2026 ✨</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+    background:linear-gradient(135deg,#000000,#141E30,#35577D);
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* input screen */
+.container{
+    height:100vh;
+    display:flex;justify-content:center;align-items:center;
+    flex-direction:column;gap:15px;
+    text-align:center;
+}
+
+h1{font-size:35px;font-weight:700;color:#ffda79;margin-bottom:20px;}
+
+input, button{
+    padding:12px 15px;border:none;outline:none;
+    border-radius:8px;font-size:18px;
+}
+input{width:260px;}
+
+button{
+    background:#ffda79;color:#000;font-weight:700;
+    cursor:pointer;transition:.3s;
+}
+button:hover{background:#ffd34f;transform:scale(1.05);}
+
+.hidden{display:none;}
+
+/* wishes page */
+#mainPage{
+    min-height:100vh;padding:40px 15px;text-align:center;
+}
+
+.big-title{
+    font-size:48px;margin-bottom:25px;
+    background:linear-gradient(90deg,#ffda79,#ff6b81,#ff4757);
+    -webkit-background-clip:text;color:transparent;
+    font-weight:800;
+}
+
+.wish-box{
+    max-width:750px;margin:auto;margin-bottom:25px;
+    padding:25px;border-radius:15px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    line-height:1.7;font-size:18px;color:#ffecec;
+}
+
+/* photos */
+.photos{
+    display:flex;justify-content:center;
+    gap:20px;flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.photos img{
+    width:260px;height:360px;
+    object-fit:cover;border-radius:15px;
+    border:2px solid #ffda79;
+    transition:.3s;
+}
+.photos img:hover{
+    transform:scale(1.06);border-color:#ff6b81;
+}
+
+/* fade */
+.fade{animation:fadeIn 1.5s ease;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+
+/* -------------- 📱 RESPONSIVE MEDIA QUERIES --------------- */
+
+/* small phones */
+@media (max-width:480px){
+    h1{font-size:28px;}
+    .big-title{font-size:35px;}
+    .wish-box{font-size:16px;padding:18px;}
+    input{width:220px;font-size:16px;}
+    button{font-size:16px;padding:10px;}
+    .photos img{
+        width:180px;
+        height:260px;
+    }
+}
+
+/* medium phones & small tablets */
+@media (min-width:481px) and (max-width:768px){
+    .big-title{font-size:42px;}
+    .wish-box{font-size:17px;}
+    .photos img{
+        width:220px;
+        height:300px;
+    }
+}
+
+/* big screens */
+@media (min-width:1200px){
+    .big-title{font-size:55px;}
+    .photos img{
+        width:300px;
+        height:400px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ========= NAME INPUT ========= -->
+<div id="namePage" class="container fade">
+    <h1>Enter Your Name & Partner Name 💞</h1>
+    <input id="name" placeholder="Your Name">
+    <input id="partner" placeholder="Partner Name">
+    <button onclick="goPassword()">Next ➜</button>
+</div>
+
+<!-- ========= PASSWORD PAGE ========= -->
+<div id="passwordPage" class="container hidden fade">
+    <h1>Password Required 🔐</h1>
+    <input id="pass" placeholder="Enter Password">
+    
+    <!-- 🔔 added password hint here 🔔 -->
+    <p style="color:#ffda79; font-size:15px;max-width:260px;">
+        Hint: our anniversary date jannn 💞
+    </p>
+
+    <button onclick="checkPassword()">Unlock 💖</button>
+    <p id="error" style="color:#ff6b6b;margin-top:10px;"></p>
+</div>
+
+<!-- ========= MAIN PAGE ========= -->
+<div id="mainPage" class="hidden fade">
+    <h2 id="title" class="big-title"></h2>
+    <div class="wish-box" id="wish"></div>
+
+    <div class="photos">
+        <img src="siyaa.jpg.jpeg">
+        <img src="lavo.jpg.jpeg">
+        <img src="lov.jpg.jpeg">
+        <img src="love.jpg.jpeg">
+    </div>
+</div>
+
+
+<script>
+let userName="", partnerName="";
+
+/* STEP 1 → name screen to password */
+function goPassword(){
+    const name=document.getElementById("name").value.trim();
+    const partner=document.getElementById("partner").value.trim();
+
+    if(name=="" || partner==""){
+        alert("Please enter both names 💞");
+        return;
+    }
+
+    userName=name;
+    partnerName=partner;
+    document.getElementById("namePage").classList.add("hidden");
+    document.getElementById("passwordPage").classList.remove("hidden");
+}
+
+/* STEP 2 → password check */
+function checkPassword(){
+    const p=document.getElementById("pass").value.trim();
+    const correct="12january2023";
+
+    if(p!==correct){
+        document.getElementById("error").innerText="❌ Wrong Password!";
+        return;
+    }
+
+    document.getElementById("passwordPage").classList.add("hidden");
+    document.getElementById("mainPage").classList.remove("hidden");
+    showWish();
+}
+
+/* final wishes */
+function showWish(){
+let longWish = `
+<b>Dear Jann ${name}</b><br><br>
+Jab purana saal khatam hota hai na, to sirf waqt nahi,
+bahut saari baatein, yaadein aur ehsaas peeche reh jaate hain — 
+lekin tum jaisi log yaadon me nahi, <b>dil me reh jaate ho</b>.<br><br>
+
+Naya saal shuru ho raha hai aur main sirf yahi chahta hoon
+ki <b>2026 tumhare liye ek khubsoorat kahani</b> ban jaye — 
+jahaan har subah tumhare chehre par muskaan ho,
+aur har raat tumhare sapne haqeeqat ke kareeb aaye.<br><br>
+
+Tumhari mehnat itni gehri ho ki sapne sirf sapne na rahe,
+<b>ek-ek karke tumhare saamne sajde me aa jayein</b>.<br>
+Aur tumhari khushiyaan itni badi ho ki tum unhe gino bhi to waqt kam pad jaaye.<br><br>
+
+${name}, tumhari muskaan kisi bhi lamhe ko
+<b>khoobsurat banane ki takat</b> rakhti hai —
+iss saal, kabhi kisi cheez ko tumse ye roshni cheenne mat dena.<br>
+Tumhara dil saaf hai, aur niyat badi — issliye raasta kabhi andhera ho bhi gaya,
+<b>tumhara safar kabhi rukega nahi</b>.<br><br>
+
+Bas yaad rakhna — <b>jo tum chaho, woh tumse door nahi</b>.<br>
+Har din ek naya mauka hai, aur naye saal ke pehle din se lekar
+aakhri pal tak, <b>meri dua tumhare saath rahegi</b>.<br><br>
+
+✨ <b>Happy New Year 2026, ${name} ❤️</b><br><br>
+From: <b>${partnerName}</b>
+`;
+
+document.getElementById("title").innerText=`${userName} ❤️ ${partnerName}`;
+document.getElementById("wish").innerHTML=longWish;
+}
+</script>
+
+</body>
+</html>
